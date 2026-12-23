@@ -83,10 +83,12 @@
 @font-face { font-family: "IBM Plex Sans"; src: url("fonts/plex-sans-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* page */
-/* One stylesheet per page. The five tokens under .site are the only brand values:
-   sample them from the business's own logo, then darken the text colour until it
-   clears 4.5:1 on --bg. newpage.py rewrites these five values from the fact sheet. */
-.site { --brand:#c05a12; --bg:#fdfbf7; --ink:#17120e; --muted:#6b5a4c; --line:#eae0d3; }
+/* One stylesheet per page. The tokens under .site are the only brand values.
+   --brand is the sampled brand used as a fill; --brandInk is the same hue darkened
+   until it clears 4.5:1 on --bg, and every piece of coloured text uses it, because a
+   brand colour that reads fine as a button can be too light as a heading. newpage.py
+   computes both from the fact sheet. */
+.site { --brand:#bb5812; --brandInk:#b75611; --bg:#fdfbf7; --ink:#17120e; --muted:#6b5a4c; --line:#eae0d3; }
 :root { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; }
 body { margin:0; background:var(--bg); color:var(--ink); }
 * { box-sizing:border-box; }
@@ -94,15 +96,15 @@ body { margin:0; background:var(--bg); color:var(--ink); }
 header { display:flex; justify-content:space-between; align-items:center; padding:0 0 14px; border-bottom:1px solid var(--line); font-size:15px; font-weight:600; }
 .draft { color:var(--muted); padding:3px 11px; border:1px solid var(--line); font-size:12px; border-radius:100px; }
 h1,h2,p { margin:0; } p { line-height:1.8; }
-a { color:var(--brand); text-underline-offset:3px; }
+a { color:var(--brandInk); text-underline-offset:3px; }
 .hero { padding:clamp(26px,6vw,65px) 0; display:grid; grid-template-columns:1fr auto; align-items:center; gap:22px; }
 /* their own logo, cropped to its artwork edges: never a circular mask, never upscaled */
 .hero img { border-radius:0; object-fit:contain; align-self:center; }
 .eyebrow { font-size:13px; font-weight:600; color:var(--muted); }
-h1 { color:var(--brand); font-size:clamp(31px,6vw,60px); line-height:1.22; margin:10px 0 14px; text-wrap:balance; }
+h1 { color:var(--brandInk); font-size:clamp(31px,6vw,60px); line-height:1.22; margin:10px 0 14px; text-wrap:balance; }
 .button { margin-top:15px; display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 20px; background:var(--brand); color:#fff; text-decoration:none; border-radius:6px; font-weight:600; }
 .section { border-top:1px solid var(--line); padding:24px 0 26px; }
-h2 { color:var(--brand); font-size:23px; margin-bottom:7px; }
+h2 { color:var(--brandInk); font-size:23px; margin-bottom:7px; }
 .lead { color:var(--muted); }
 /* an English quote sits on its own LTR line, so a bracket or a separator can never migrate at a wrap */
 .quoteEn { direction:ltr; text-align:left; unicode-bidi:isolate; margin:10px 0 0; padding:0 12px; border-left:3px solid var(--line); color:var(--muted); font-size:15px; }
@@ -111,10 +113,10 @@ h2 { color:var(--brand); font-size:23px; margin-bottom:7px; }
 .services.one { grid-template-columns:1fr; }
 /* a price card stacks the term over the amount, so a wrapped term never collides with the number */
 .services .price { display:flex; flex-direction:column; gap:2px; }
-.services .price strong { font-size:17px; color:var(--brand); }
+.services .price strong { font-size:17px; color:var(--brandInk); }
 .services .price .unit { font-size:14px; }
 .phoneRow { display:flex; align-items:center; gap:10px; margin-top:6px; }
-.phone { color:var(--brand); font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
+.phone { color:var(--brandInk); font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
 .phoneLabel { color:var(--muted); font-size:13px; }
 .map { margin-top:8px; }
 .map a { display:inline-flex; align-items:center; min-height:44px; }
